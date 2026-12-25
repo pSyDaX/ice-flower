@@ -28,8 +28,9 @@ The full-screen, mobile-first page plays `ice_flower_web.mp4` edge-to-edge and u
 `Sia - Snowman.mp3` as its soundtrack. Browsers may block music autoplay until the visitor taps
 the small sound button. Only publish the soundtrack if you have the rights to use it.
 
-The GitHub Actions workflow publishes the page to GitHub Pages when changes are pushed to
-`main`. The public URL is `https://koinoxlovesentropy.github.io/ice-flower/`.
+The first time, open the repository's **Settings > Pages** and select **GitHub Actions** under
+**Build and deployment**. The GitHub Actions workflow then publishes the page whenever changes
+are pushed to `main`. The public URL is `https://psydax.github.io/ice-flower/`.
 
 To preview it locally, run:
 
