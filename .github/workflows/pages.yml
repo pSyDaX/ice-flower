@@ -25,16 +25,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp index.html styles.css script.js cover.jpg ice_flower_web.mp4 "Sia - Snowman.mp3" _site/
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            styles.css
-            script.js
-            cover.jpg
-            ice_flower_web.mp4
-            Sia - Snowman.mp3
+          path: _site/
 
   deploy:
     environment:
