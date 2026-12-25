@@ -9,6 +9,9 @@ function setMusicPlaying(playing) {
     "aria-label",
     playing ? "Pause background music" : "Play background music"
   );
+  if (playing) {
+    experience.classList.remove("show-music-prompt");
+  }
 }
 
 video.play().catch((error) => {
@@ -29,10 +32,20 @@ soundtrack.volume = 0.42;
 soundtrack.play().then(() => {
   setMusicPlaying(true);
 }).catch((error) => {
+  if (!soundtrack.paused) {
+    setMusicPlaying(true);
+    return;
+  }
   setMusicPlaying(false);
-  if (error.name !== "NotAllowedError") {
+  if (error.name === "NotAllowedError") {
+    experience.classList.add("show-music-prompt");
+  } else {
     console.error("The background music could not start.", error);
   }
+});
+
+soundtrack.addEventListener("playing", () => {
+  setMusicPlaying(true);
 });
 
 experience.addEventListener("click", (event) => {
@@ -51,6 +64,7 @@ experience.addEventListener("click", (event) => {
 }, { once: true });
 
 soundtrack.addEventListener("error", () => {
+  experience.classList.remove("show-music-prompt");
   setMusicPlaying(false);
   musicToggle.setAttribute("aria-label", "Background music could not load");
   console.error("The background music file could not be loaded.");
