@@ -25,8 +25,9 @@ picture is framed a bit closer because of that.
 ## Landing page
 
 The full-screen, mobile-first page plays `ice_flower_web.mp4` edge-to-edge and uses
-`Sia - Snowman.mp3` as its soundtrack. Browsers may block music autoplay until the visitor taps
-the small sound button. Only publish the soundtrack if you have the rights to use it.
+`Sia - Snowman.mp3` as its soundtrack. Browsers may block music autoplay; if they do, the first
+tap anywhere on the page starts it. The small sound button can pause or resume the music. Only
+publish the soundtrack if you have the rights to use it.
 
 The first time, open the repository's **Settings > Pages** and select **GitHub Actions** under
 **Build and deployment**. The GitHub Actions workflow then publishes the page whenever changes

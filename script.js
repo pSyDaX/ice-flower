@@ -1,6 +1,7 @@
 const video = document.querySelector("#ice-video");
 const soundtrack = document.querySelector("#soundtrack");
 const musicToggle = document.querySelector("#music-toggle");
+const experience = document.querySelector(".experience");
 
 function setMusicPlaying(playing) {
   musicToggle.setAttribute("aria-pressed", String(playing));
@@ -33,6 +34,21 @@ soundtrack.play().then(() => {
     console.error("The background music could not start.", error);
   }
 });
+
+experience.addEventListener("click", (event) => {
+  if (musicToggle.contains(event.target) || !soundtrack.paused) {
+    return;
+  }
+
+  soundtrack.play().then(() => {
+    setMusicPlaying(true);
+  }).catch((error) => {
+    setMusicPlaying(false);
+    if (error.name !== "NotAllowedError") {
+      console.error("The background music could not start.", error);
+    }
+  });
+}, { once: true });
 
 soundtrack.addEventListener("error", () => {
   setMusicPlaying(false);
