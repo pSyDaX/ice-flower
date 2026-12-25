@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000">
+    <title>Ice Flower</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="experience" aria-label="Ice flower">
+      <video
+        class="background-video"
+        id="ice-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="./cover.jpg"
+        aria-label="A crystal opens into an ice flower on a frozen lake"
+      >
+        <source src="./ice_flower_web.mp4" type="video/mp4">
+      </video>
+      <button
+        class="music-toggle"
+        id="music-toggle"
+        type="button"
+        aria-label="Play background music"
+        aria-pressed="false"
+        aria-controls="soundtrack"
+      >
+        <svg class="music-icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3 3.5 3.5-1.5 1.5-3.5-3.5-3.5 3.5-1.5-1.5 3.5-3.5-3.5-3.5L12 7l3.5 3.5L19 7l1.5 1.5-4 3.5Z"></path>
+        </svg>
+        <svg class="music-icon-playing" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Zm12.2-.8a1 1 0 0 1 1.4 0 5.4 5.4 0 0 1 0 7.6 1 1 0 1 1-1.4-1.4 3.4 3.4 0 0 0 0-4.8 1 1 0 0 1 0-1.4Zm2.8-2.8a1 1 0 0 1 1.4 0 9.3 9.3 0 0 1 0 13.2 1 1 0 1 1-1.4-1.4 7.3 7.3 0 0 0 0-10.4 1 1 0 0 1 0-1.4Z"></path>
+        </svg>
+      </button>
+      <audio
+        id="soundtrack"
+        src="./Sia%20-%20Snowman.mp3"
+        autoplay
+        loop
+        preload="auto"
+      ></audio>
+    </main>
+  </body>
+</html>

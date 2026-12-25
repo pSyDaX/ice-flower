@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 snaps/
 *.mp4
+!ice_flower_web.mp4

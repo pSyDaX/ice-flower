@@ -22,6 +22,23 @@ Needs a GPU with OpenGL 4.3, so it won't run on macOS. Only tested on Windows wi
 card. The music and the scrolling code in the Instagram version aren't part of this, and the
 picture is framed a bit closer because of that.
 
+## Landing page
+
+The full-screen, mobile-first page plays `ice_flower_web.mp4` edge-to-edge and uses
+`Sia - Snowman.mp3` as its soundtrack. Browsers may block music autoplay until the visitor taps
+the small sound button. Only publish the soundtrack if you have the rights to use it.
+
+The GitHub Actions workflow publishes the page to GitHub Pages when changes are pushed to
+`main`. The public URL is `https://koinoxlovesentropy.github.io/ice-flower/`.
+
+To preview it locally, run:
+
+```
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. The original `ice_flower.mp4` remains unchanged.
+
 ## How it works
 
 The flower is a mesh of 17 petals and 11 needles. The petals are drawn as see-through ice with
